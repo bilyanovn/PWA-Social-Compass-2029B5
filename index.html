@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Социален компас</title>
+
+<link rel="manifest" href="manifest.webmanifest">
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<meta name="theme-color" content="#22c55e"/>
+
+</head>
+<body class="bg-gray-100 min-h-screen flex flex-col items-center p-4">
+
+<!-- MOTTO ROTATOR -->
+<div class="bg-green-500 text-white p-4 rounded-xl shadow-xl text-center w-full max-w-xl mb-4">
+    <p id="motto" class="text-lg font-bold"></p>
+</div>
+
+<!-- TIMER -->
+<div class="bg-white p-6 rounded-xl shadow-xl w-full max-w-xl text-center">
+    <h2 class="text-xl font-bold mb-2">⏱ Крузо аларм</h2>
+    <p class="text-4xl font-bold text-green-600" id="timer">0</p>
+    <p class="text-gray-500">минути онлайн</p>
+</div>
+
+<!-- HORMONES -->
+<div class="bg-white p-4 mt-4 rounded-xl shadow-xl w-full max-w-xl text-center">
+    <p>Кортизол: <span id="cortisol" class="font-bold text-red-600">0</span></p>
+    <p>Ендорфини: <span id="endorphins" class="font-bold text-green-600">0</span></p>
+</div>
+
+<!-- MISSION -->
+<div class="bg-white p-6 mt-4 rounded-xl shadow-xl w-full max-w-xl text-center">
+    <h2 class="font-bold text-xl mb-2">🏃 ФВС Мисия</h2>
+    <div id="missionText" class="mb-3"></div>
+    <button onclick="generateMission()" class="bg-green-500 text-white px-4 py-2 rounded-xl">Генерирай мисия</button>
+    <button onclick="completeMission()" class="bg-blue-500 text-white px-4 py-2 rounded-xl ml-2">Изпълних</button>
+    <button onclick="refuseMission()" class="bg-red-500 text-white px-4 py-2 rounded-xl ml-2">Отказвам</button>
+</div>
+
+<!-- ETHICAL FILTER -->
+<div id="ethics" class="hidden bg-yellow-100 p-6 mt-4 rounded-xl shadow-xl w-full max-w-xl">
+    <h2 class="font-bold text-lg mb-3">⚖️ Етичен филтър</h2>
+    <div>
+        <p>1. Често ли избираш ChatGPT вместо истински човек?</p>
+        <button onclick="answer(true)">Да</button> <button onclick="answer(false)">Не</button>
+
+        <p>2. Избираш ли екран вместо сън или храна?</p>
+        <button onclick="answer(true)">Да</button> <button onclick="answer(false)">Не</button>
+
+        <p>3. Използваш ли екран, за да избягаш от проблеми?</p>
+        <button onclick="answer(true)">Да</button> <button onclick="answer(false)">Не</button>
+    </div>
+</div>
+
+<!-- CRISIS PANEL -->
+<div id="crisis" class="hidden bg-red-100 p-6 mt-4 rounded-xl shadow-xl w-full max-w-xl text-center">
+    <h2 class="font-bold text-xl text-red-700 mb-2">🚨 Кризисна подкрепа</h2>
+    <p>Национална линия за подкрепа: <strong>116 111</strong></p>
+    <p>Спешна помощ: <strong>112</strong></p>
+    <p><a href="https://ncpha.government.bg/" class="text-blue-600 underline">ncpha.government.bg</a></p>
+</div>
+
+<script>
+const mottos = [
+ "Липсата на самоконтрол днес е равна на липсата на успех в утрешния ден.",
+ "Решението не е в симулацията, а в теб.",
+ "Истинските приятели са до теб, дори когато липсва интернет.",
+ "Трудът лекува тялото и ума.",
+ "Вярата и позитивната нагласа осветяват пътя към спасението."
+];
+
+let mottoIndex = 0;
+setInterval(()=>{
+ document.getElementById("motto").innerText = mottos[mottoIndex];
+ mottoIndex = (mottoIndex + 1) % mottos.length;
+}, 5000);
+
+document.getElementById("motto").innerText = mottos[0];
+
+let minutes = 0;
+let cortisol = 0;
+let endorphins = 0;
+const threshold = 60;
+
+setInterval(()=>{
+ minutes++;
+ document.getElementById("timer").innerText = minutes;
+ cortisol += 5;
+ document.getElementById("cortisol").innerText = cortisol;
+
+ if(minutes >= threshold){
+   alert("Време за ФВС мисия!");
+ }
+},60000);
+
+const missions = [
+ "Лицеви опори – 3х15 момчета / 3х7 момичета",
+ "Бърпи – 3х15 момчета / 3х7 момичета",
+ "Клекове – 3х20 момчета / 3х10-15 момичета",
+ "Кофички – 3х20 момчета / 3х10-15 момичета"
+];
+
+let currentMission = "";
+
+function generateMission(){
+ currentMission = missions[Math.floor(Math.random()*missions.length)];
+ document.getElementById("missionText").innerText = currentMission;
+}
+
+function completeMission(){
+ cortisol += -25;
+ endorphins += 3;
+ document.getElementById("cortisol").innerText = cortisol;
+ document.getElementById("endorphins").innerText = endorphins;
+ alert("Кортизол -25, Ендорфини +3");
+}
+
+let yesCount = 0;
+
+function refuseMission(){
+ document.getElementById("ethics").classList.remove("hidden");
+}
+
+function answer(ans){
+ if(ans) yesCount++;
+ if(yesCount >= 2){
+   document.getElementById("crisis").classList.remove("hidden");
+ }
+}
+</script>
+
+</body>
+</html>
